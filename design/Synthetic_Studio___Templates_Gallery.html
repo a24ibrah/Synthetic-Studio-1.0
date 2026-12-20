@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthetic Studio — Templates Gallery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5f3dacfae992a639===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#C96442',
+        'terracotta-hover': '#B55535',
+        'terracotta-soft': '#F7EBE6',
+        'on-terracotta': '#191919',
+        'primary': '#9A4021',
+        'on-primary': '#FFFFFF',
+        'background': '#FAF9F5',
+        'on-background': '#1E1D1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1D1A',
+        'surface-sidebar': '#F3F1EC',
+        'surface-subtle': '#F5F3EE',
+        'surface-hover': '#ECE9E2',
+        'on-surface-variant': '#66635B',
+        'on-surface-muted': '#8A867D',
+        'outline': '#D5D1C8',
+        'outline-variant': '#E6E3DC',
+        'chart-teal': '#2E7D7B',
+        'chart-teal-soft': '#E4F1F0',
+        'chart-slate': '#5B6B79',
+        'chart-slate-soft': '#EAEFF3',
+        'success': '#2F6F4E',
+        'success-soft': '#E7F2EC',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'display-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'mono-xs': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-terracotta-soft selection:text-on-surface">
+  <div class="min-h-screen flex bg-background">
+
+    <!-- 1. LEFT SIDEBAR (260px, verbatim shell parity) -->
+    <aside aria-label="Primary navigation" class="shrink-0 bg-surface-sidebar border-r border-outline-variant min-h-screen flex flex-col justify-between p-4" style="width: 260px;">
+      <div class="flex flex-col gap-5">
+        <div class="flex items-center justify-between px-1.5 pt-0.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded bg-surface border border-outline-variant flex items-center justify-center text-terracotta" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 16c2.5-6 5.5-6 8 0s5.5 6 8 0"></path>
+                <path d="M4 8c2.5 6 5.5 6 8 0s5.5-6 8 0"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">Synthetic Studio</span>
+          </div>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+          <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span data-design-text-token="label-md" class="font-body text-label-md">New generation</span>
+        </button>
+
+        <!-- Primary Navigation (Templates active) -->
+        <nav aria-label="Workspace sections" class="flex flex-col gap-1">
+          <a href="#projects" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Projects</span>
+          </a>
+          <a href="#history" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">History</span>
+          </a>
+          <a href="#datasets" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+              <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+              <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Datasets</span>
+          </a>
+          <a href="#templates" aria-current="page" class="flex items-center gap-2.5 px-2.5 py-2 rounded bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+            <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
+              <rect x="13" y="4" width="7" height="7" rx="1.5"></rect>
+              <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
+              <rect x="13" y="13" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Templates</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="px-2.5 font-body text-label-sm text-on-surface-variant">Recent runs</span>
+          <ul class="flex flex-col gap-1" aria-label="Recent generation runs">
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0" aria-hidden="true"></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md truncate">Patient records v3</span>
+                </span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">Now</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md truncate">IoT sensor stream</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">2h</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md truncate">Product photos</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">1d</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+        <a href="#api-usage" class="flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17l6-6-6-6M12 19h8"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">API and usage</span>
+          </span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">68%</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded hover:bg-surface-hover transition-colors duration-state-change cursor-pointer">
+          <div class="w-7 h-7 rounded-full bg-surface border border-outline-variant flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface">ML</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface truncate">Maya Lin</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant truncate">ML Research</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. MAIN CONTENT: TEMPLATES GALLERY -->
+    <main class="flex-1 min-w-0 min-h-screen flex flex-col bg-background">
+      <header class="h-14 px-8 border-b border-outline-variant flex items-center justify-between shrink-0 bg-background">
+        <div class="flex items-center gap-3 min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Templates</h1>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums">6 starter schemas</span>
+        </div>
+      </header>
+
+      <div class="flex-1 overflow-y-auto px-8 py-6">
+        <div class="mx-auto w-full max-w-5xl flex flex-col gap-6">
+
+          <!-- Editorial Intro & Modality Filter -->
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <p data-design-text-token="display-body" class="font-display text-display-body text-on-background max-w-prose text-pretty">
+              Start from a pre-calibrated schema and constraint set. Each template opens directly in the workspace chat so you can adjust distributions in plain language.
+            </p>
+
+            <div class="flex items-center gap-2 shrink-0" role="group" aria-label="Filter templates by modality">
+              <button type="button" data-filter="all" aria-pressed="true" class="tpl-filter px-3 py-1.5 rounded-full bg-surface text-on-surface border border-terracotta transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">All</span>
+              </button>
+              <button type="button" data-filter="tabular" aria-pressed="false" class="tpl-filter px-3 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Tabular</span>
+              </button>
+              <button type="button" data-filter="time-series" aria-pressed="false" class="tpl-filter px-3 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Time-series</span>
+              </button>
+              <button type="button" data-filter="image" aria-pressed="false" class="tpl-filter px-3 py-1.5 rounded-full bg-surface text-on-surface-variant border border-outline-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Image</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Column Equal-Height Templates Grid -->
+          <div class="grid grid-cols-3 gap-5 items-stretch">
+
+            <article class="tpl-card h-full bg-surface border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4" data-modality="tabular">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Tabular</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">50k rows</span>
+                </div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Clinical EHR cohort</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Correlated patient age, ICD-10 diagnosis codes, blood pressure, and admission windows.</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">5 cols · 1 constraint</span>
+                <button type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm">Use template</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="tpl-card h-full bg-surface border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4" data-modality="time-series">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Time-series</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">12k series</span>
+                </div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">IoT telemetry stream</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Multivariate 1Hz industrial sensor trajectories with seasonal drift and anomaly spikes.</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">8 channels · 1Hz</span>
+                <button type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm">Use template</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="tpl-card h-full bg-surface border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4" data-modality="image">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Image</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">8k images</span>
+                </div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Studio product catalog</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Centered e-commerce objects on neutral backdrops with balanced lighting and class labels.</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">512×512 · 12 classes</span>
+                <button type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm">Use template</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="tpl-card h-full bg-surface border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4" data-modality="tabular">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Tabular</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">120k rows</span>
+                </div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Retail checkout baskets</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Transaction logs preserving SKU co-occurrence, basket size, and regional tax rules.</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">14 cols · 3 constraints</span>
+                <button type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm">Use template</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="tpl-card h-full bg-surface border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4" data-modality="time-series">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Time-series</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">24k series</span>
+                </div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">ECG arrhythmia cohort</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">12-lead cardiac waveforms sampled at 250Hz across normal sinus and 5 arrhythmia classes.</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">12 leads · 250Hz</span>
+                <button type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm">Use template</span>
+                </button>
+              </div>
+            </article>
+
+            <article class="tpl-card h-full bg-surface border border-outline-variant rounded-md p-5 flex flex-col justify-between gap-4" data-modality="image">
+              <div class="flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Image</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">15k images</span>
+                </div>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Surface defect tiles</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">High-contrast macro textures with controllable hairline scratch and pitting masks.</p>
+              </div>
+              <div class="pt-3 border-t border-outline-variant flex items-center justify-between gap-2">
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant">1024×1024 · masks</span>
+                <button type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span data-design-text-token="label-sm" class="font-body text-label-sm">Use template</span>
+                </button>
+              </div>
+            </article>
+
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.tpl-filter');
+      const cards = document.querySelectorAll('.tpl-card');
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-filter');
+          filters.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.classList.toggle('border-terracotta', active);
+            b.classList.toggle('text-on-surface', active);
+            b.classList.toggle('border-outline-variant', !active);
+            b.classList.toggle('text-on-surface-variant', !active);
+          });
+          cards.forEach(function (card) {
+            if (target === 'all' || card.getAttribute('data-modality') === target) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

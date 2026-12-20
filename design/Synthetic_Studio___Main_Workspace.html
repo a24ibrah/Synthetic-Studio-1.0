@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthetic Studio — Main Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5f3dacfae992a639===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#C96442',
+        'terracotta-hover': '#B55535',
+        'terracotta-soft': '#F7EBE6',
+        'on-terracotta': '#191919',
+        'primary': '#9A4021',
+        'on-primary': '#FFFFFF',
+        'background': '#FAF9F5',
+        'on-background': '#1E1D1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1D1A',
+        'surface-sidebar': '#F3F1EC',
+        'surface-subtle': '#F5F3EE',
+        'surface-hover': '#ECE9E2',
+        'on-surface-variant': '#66635B',
+        'on-surface-muted': '#8A867D',
+        'outline': '#D5D1C8',
+        'outline-variant': '#E6E3DC',
+        'chart-teal': '#2E7D7B',
+        'chart-teal-soft': '#E4F1F0',
+        'chart-slate': '#5B6B79',
+        'chart-slate-soft': '#EAEFF3',
+        'success': '#2F6F4E',
+        'success-soft': '#E7F2EC',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'display-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'mono-xs': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-terracotta-soft selection:text-on-surface">
+  <div id="workspace-shell" class="min-h-screen flex bg-background">
+
+    <!-- 1. LEFT SIDEBAR (260px, slightly darker warm gray) -->
+    <aside aria-label="Primary navigation" class="shrink-0 bg-surface-sidebar border-r border-outline-variant min-h-screen flex flex-col justify-between p-4" style="width: 260px;">
+      <div class="flex flex-col gap-5">
+        <!-- Logo & App Name -->
+        <div class="flex items-center justify-between px-1.5 pt-0.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded bg-surface border border-outline-variant flex items-center justify-center text-terracotta" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 16c2.5-6 5.5-6 8 0s5.5 6 8 0"></path>
+                <path d="M4 8c2.5 6 5.5 6 8 0s5.5-6 8 0"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">Synthetic Studio</span>
+          </div>
+        </div>
+
+        <!-- Primary Action: New generation -->
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+          <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span data-design-text-token="label-md" class="font-body text-label-md">New generation</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Workspace sections" class="flex flex-col gap-1">
+          <a href="#projects" class="flex items-center gap-2.5 px-2.5 py-2 rounded bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+            <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Projects</span>
+          </a>
+          <a href="#history" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">History</span>
+          </a>
+          <a href="#datasets" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+              <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+              <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Datasets</span>
+          </a>
+          <a href="#templates" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
+              <rect x="13" y="4" width="7" height="7" rx="1.5"></rect>
+              <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
+              <rect x="13" y="13" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Templates</span>
+          </a>
+        </nav>
+
+        <!-- Recent Runs -->
+        <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="px-2.5 font-body text-label-sm text-on-surface-variant">Recent runs</span>
+          <ul class="flex flex-col gap-1" aria-label="Recent generation runs">
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded bg-surface-hover text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0" aria-hidden="true"></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md truncate">Patient records v3</span>
+                </span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">Now</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md truncate">IoT sensor stream</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">2h</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md truncate">Product photos</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">1d</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom: API & usage + Account -->
+      <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+        <a href="#api-usage" class="flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17l6-6-6-6M12 19h8"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">API and usage</span>
+          </span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">68%</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded hover:bg-surface-hover transition-colors duration-state-change cursor-pointer">
+          <div class="w-7 h-7 rounded-full bg-surface border border-outline-variant flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface">ML</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface truncate">Maya Lin</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant truncate">ML Research</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. CENTER CONVERSATION (flexible width, max ~720px content column) -->
+    <main class="flex-1 min-w-0 min-h-screen flex flex-col bg-background">
+      <!-- Top Context Header -->
+      <header class="h-14 px-6 border-b border-outline-variant flex items-center justify-between shrink-0 bg-background">
+        <div class="flex items-center gap-3 min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">Patient records v3</h1>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums">Run 12 · v3</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- COMPONENT: button-icon -->
+          <button id="toggle-right-panel" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle workspace panel" aria-expanded="true" title="Collapse workspace panel" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+              <path d="M15 4v16"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable Conversation Column -->
+      <div class="flex-1 overflow-y-auto px-6 py-6">
+        <div class="mx-auto w-full flex flex-col gap-6" style="max-width: 720px;">
+
+          <!-- User Message Bubble -->
+          <div class="flex justify-end">
+            <div class="bg-surface border border-outline-variant rounded-md px-4 py-3 max-w-xl">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Generate 50,000 synthetic patient records with realistic age and diagnosis correlations
+              </p>
+            </div>
+          </div>
+
+          <!-- Assistant Reply + Cards -->
+          <div class="flex flex-col gap-4">
+            <!-- Assistant Serif Prose -->
+            <div class="max-w-prose">
+              <p data-design-text-token="display-body" class="font-display text-display-body text-on-background text-pretty">
+                I have drafted a correlated clinical schema for 50,000 synthetic patient records. Age distributions are conditioned by primary ICD-10 diagnosis codes, and temporal integrity is enforced so every discharge date follows admission.
+              </p>
+            </div>
+
+            <!-- a) Schema proposal card -->
+            <!-- COMPONENT: card-action -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3.5">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                    <path d="M3 10h18M9 4v16"></path>
+                  </svg>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Schema proposal</h2>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle tabular-nums">Run 12 · v3</span>
+              </header>
+
+              <!-- COMPONENT: table-standard -->
+              <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto border border-outline-variant rounded bg-surface">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-outline-variant bg-surface-subtle">
+                      <th scope="col" class="px-3 py-2">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Column</span>
+                      </th>
+                      <th scope="col" class="px-3 py-2">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Type</span>
+                      </th>
+                      <th scope="col" class="px-3 py-2">
+                        <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Distribution</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant">
+                    <tr>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">patient_age</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">int32</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Normal(μ=54.2, σ=16.8)</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">primary_icd10</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">categorical</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Weighted(18 codes | age)</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">systolic_bp</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">float32</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">LogNormal(μ=124, σ=14)</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">start_date</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">date</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">Uniform(2021-01, 2025-12)</span>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">end_date</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">date</span>
+                      </td>
+                      <td class="px-3 py-2">
+                        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">start_date + Exp(λ=4.2d)</span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <footer class="flex items-center justify-end gap-2 pt-1">
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-subtle transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Edit</span>
+                </button>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-1.5 rounded bg-primary text-on-primary hover:bg-terracotta-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+                  <span data-design-text-token="label-md" class="font-body text-label-md">Approve</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- b) Generation progress card -->
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+              <header class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v3M12 18v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M3 12h3M18 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+                  </svg>
+                  <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Generation progress</h2>
+                </div>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle tabular-nums">Run 12 · v3</span>
+              </header>
+
+              <div class="flex flex-col gap-2">
+                <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Generation progress">
+                  <div class="h-full rounded-full bg-terracotta" style="width: 62%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-4">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">Generating 50,000 rows</span>
+                  <div class="flex items-center gap-3">
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">00:18 elapsed</span>
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface tabular-nums">62%</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- c) Quick-action chips row -->
+            <div class="flex flex-wrap items-center gap-2 pt-1" role="group" aria-label="Quick refinement actions">
+              <!-- COMPONENT: chip-action -->
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Add noise</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">More rows</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Rebalance classes</span>
+              </button>
+              <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Check privacy</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Pinned Composer at Bottom -->
+      <div class="px-6 pb-5 pt-2 shrink-0 bg-background">
+        <div class="mx-auto w-full flex flex-col gap-2.5" style="max-width: 720px;">
+          <!-- Segmented Modality Selector -->
+          <div class="flex items-center justify-between">
+            <div class="inline-flex items-center p-1 rounded bg-surface-sidebar border border-outline-variant gap-1" role="radiogroup" aria-label="Data modality">
+              <button type="button" role="radio" aria-checked="true" data-modality="tabular" class="modality-btn px-3 py-1 rounded bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Tabular</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-modality="time-series" class="modality-btn px-3 py-1 rounded text-on-surface-variant hover:text-on-surface border border-transparent transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Time-series</span>
+              </button>
+              <button type="button" role="radio" aria-checked="false" data-modality="image" class="modality-btn px-3 py-1 rounded text-on-surface-variant hover:text-on-surface border border-transparent transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm">Image</span>
+              </button>
+            </div>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Synced with spec</span>
+          </div>
+
+          <!-- Large Rounded Input Box -->
+          <form class="bg-surface border border-outline-variant rounded-md p-3 flex flex-col gap-2 focus-within:border-outline transition-colors duration-state-change">
+            <label for="prompt-input" class="sr-only">Describe the data you need</label>
+            <textarea id="prompt-input" rows="2" placeholder="Describe the data you need" class="w-full resize-none border-0 bg-transparent p-1 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0 focus:outline-none"></textarea>
+            <div class="flex items-center justify-between pt-1">
+              <div class="flex items-center gap-1">
+                <button type="button" title="Attach seed file or schema" aria-label="Attach seed file or schema" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                  </svg>
+                </button>
+              </div>
+              <!-- Circular Send Button in Terracotta Accent -->
+              <!-- COMPONENT: button-send -->
+              <button data-component-id="button-send" data-component-type="button" data-component-variant="icon" type="submit" aria-label="Send prompt" title="Generate data" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-terracotta text-on-terracotta hover:bg-terracotta-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 19V5M5 12l7-7 7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- 3. RIGHT WORKSPACE PANEL (420px, white, collapsible) -->
+    <aside id="right-workspace-panel" aria-label="Workspace inspector" class="shrink-0 bg-surface border-l border-outline-variant min-h-screen flex flex-col" style="width: 420px;">
+      <!-- Tabs Header -->
+      <div class="px-5 pt-2 border-b border-outline-variant flex items-center justify-between shrink-0">
+        <!-- COMPONENT: tabs-horizontal -->
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Workspace views" class="flex items-center gap-6">
+            <button role="tab" id="tab-spec" aria-selected="false" aria-controls="panel-spec" tabindex="-1" class="workspace-tab py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-body text-label-md">Spec</span>
+            </button>
+            <button role="tab" id="tab-preview" aria-selected="true" aria-controls="panel-preview" tabindex="0" class="workspace-tab py-3 border-b-2 border-terracotta text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-body text-label-md">Preview</span>
+            </button>
+            <button role="tab" id="tab-quality" aria-selected="false" aria-controls="panel-quality" tabindex="-1" class="workspace-tab py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-body text-label-md">Quality</span>
+            </button>
+            <button role="tab" id="tab-export" aria-selected="false" aria-controls="panel-export" tabindex="-1" class="workspace-tab py-3 border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-body text-label-md">Export</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel: Preview (Active) -->
+      <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" tabindex="0" class="flex-1 overflow-y-auto p-5 flex flex-col justify-between gap-5">
+        <div class="flex flex-col gap-5">
+          <!-- Multivariate Time-Series Chart Card -->
+          <section class="border border-outline-variant rounded-md p-4 bg-surface flex flex-col gap-3" aria-label="Multivariate series preview">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-0.5 bg-chart-teal rounded-full" aria-hidden="true"></span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Mean Age Index</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2.5 h-0.5 bg-chart-slate rounded-full" aria-hidden="true"></span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Diagnosis Rate</span>
+                </span>
+              </div>
+
+              <!-- Small Zoom Control -->
+              <div class="inline-flex items-center border border-outline-variant rounded bg-surface-subtle" role="group" aria-label="Chart zoom">
+                <button type="button" title="Zoom out" aria-label="Zoom out" class="px-2 py-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="caption" class="font-caption text-caption">-</span>
+                </button>
+                <span data-design-text-token="mono-xs" class="px-1.5 font-mono text-mono-xs text-on-surface-variant tabular-nums border-x border-outline-variant">1x</span>
+                <button type="button" title="Zoom in" aria-label="Zoom in" class="px-2 py-0.5 text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+                  <span data-design-text-token="caption" class="font-caption text-caption">+</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Clean SVG Multivariate Line Chart in Muted Teal & Slate -->
+            <div class="w-full pt-1">
+              <svg viewBox="0 0 348 156" class="w-full h-auto overflow-visible" role="img" aria-label="Multivariate time series chart showing 5 sampled patient cohort trajectories">
+                <!-- Horizontal Gridlines -->
+                <line x1="28" y1="16" x2="344" y2="16" stroke="#E6E3DC" stroke-width="1"></line>
+                <line x1="28" y1="54" x2="344" y2="54" stroke="#E6E3DC" stroke-width="1"></line>
+                <line x1="28" y1="92" x2="344" y2="92" stroke="#E6E3DC" stroke-width="1"></line>
+                <line x1="28" y1="130" x2="344" y2="130" stroke="#E6E3DC" stroke-width="1"></line>
+
+                <!-- Y-Axis Labels -->
+                <text x="0" y="20" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="10">0.8</text>
+                <text x="0" y="58" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="10">0.6</text>
+                <text x="0" y="96" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="10">0.4</text>
+                <text x="0" y="134" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="10">0.2</text>
+
+                <!-- Secondary Sampled Series (soft muted slate/teal) -->
+                <path d="M28 106 L80 94 L132 98 L184 82 L236 86 L288 70 L344 74" fill="none" stroke="#5B6B79" stroke-opacity="0.35" stroke-width="1.25"></path>
+                <path d="M28 84 L80 78 L132 64 L184 68 L236 52 L288 58 L344 46" fill="none" stroke="#2E7D7B" stroke-opacity="0.35" stroke-width="1.25"></path>
+                <path d="M28 118 L80 110 L132 102 L184 108 L236 94 L288 88 L344 92" fill="none" stroke="#5B6B79" stroke-opacity="0.25" stroke-width="1.25"></path>
+
+                <!-- Primary Muted Slate Series -->
+                <path d="M28 96 L80 86 L132 90 L184 72 L236 78 L288 60 L344 66" fill="none" stroke="#5B6B79" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                <!-- Primary Muted Teal Series -->
+                <path d="M28 74 L80 62 L132 48 L184 54 L236 38 L288 42 L344 28" fill="none" stroke="#2E7D7B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+
+                <!-- X-Axis Labels -->
+                <text x="28" y="150" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="10">2021</text>
+                <text x="132" y="150" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="10">2023</text>
+                <text x="236" y="150" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="10">2024</text>
+                <text x="318" y="150" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="10">2025</text>
+              </svg>
+            </div>
+
+            <div class="pt-1 border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Sample of 5 of 50,000 series</span>
+              <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums">n=50,000</span>
+            </div>
+          </section>
+
+          <!-- Editable Spec Card -->
+          <section class="border border-outline-variant rounded-md p-4 bg-surface flex flex-col gap-3" aria-label="Editable specification">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Editable spec</h2>
+              <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Auto-synced</span>
+            </header>
+
+            <dl class="divide-y divide-outline-variant">
+              <div class="py-2 flex items-center justify-between gap-3">
+                <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">rows</dt>
+                <dd class="flex items-center gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">50,000</span>
+                  <button type="button" title="Edit rows" aria-label="Edit rows" class="p-1 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                  </button>
+                </dd>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-3">
+                <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">seed</dt>
+                <dd class="flex items-center gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">42</span>
+                  <button type="button" title="Edit seed" aria-label="Edit seed" class="p-1 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                  </button>
+                </dd>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-3">
+                <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">correlation</dt>
+                <dd class="flex items-center gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">on</span>
+                  <button type="button" title="Edit correlation" aria-label="Edit correlation" class="p-1 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                  </button>
+                </dd>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-3">
+                <dt data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">constraint</dt>
+                <dd class="flex items-center gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">end_date &gt; start_date</span>
+                  <button type="button" title="Edit constraint" aria-label="Edit constraint" class="p-1 rounded text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                  </button>
+                </dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+
+        <!-- Bottom Two Metric Cards Side by Side -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="bg-surface border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Fidelity</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="Healthy status"></span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">94%</p>
+            <a href="#fidelity-report" data-tab-jump="tab-quality" class="inline-flex items-center gap-1 text-primary hover:underline">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">View report</span>
+            </a>
+          </div>
+
+          <div class="bg-surface border border-outline-variant rounded-md p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface-variant">Privacy</span>
+              <span class="w-2 h-2 rounded-full bg-success" aria-label="Healthy status"></span>
+            </div>
+            <p data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">97%</p>
+            <a href="#privacy-report" data-tab-jump="tab-quality" class="inline-flex items-center gap-1 text-primary hover:underline">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm">View report</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel: Spec (Hidden by default) -->
+      <div role="tabpanel" id="panel-spec" aria-labelledby="tab-spec" tabindex="0" hidden class="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
+        <div class="border border-outline-variant rounded-md p-4 bg-surface-subtle">
+          <pre data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface overflow-x-auto">dataset: patient_records_v3
+modality: tabular
+rows: 50000
+seed: 42
+correlation: true
+constraints:
+  - end_date &gt; start_date</pre>
+        </div>
+      </div>
+
+      <!-- Tab Panel: Quality (Hidden by default) -->
+      <div role="tabpanel" id="panel-quality" aria-labelledby="tab-quality" tabindex="0" hidden class="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
+        <div class="border border-outline-variant rounded-md p-4 flex flex-col gap-2">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Quality evaluation</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Kolmogorov-Smirnov marginal fidelity is 94% and nearest-neighbor distance privacy is 97% across 50,000 rows.</p>
+        </div>
+      </div>
+
+      <!-- Tab Panel: Export (Hidden by default) -->
+      <div role="tabpanel" id="panel-export" aria-labelledby="tab-export" tabindex="0" hidden class="flex-1 overflow-y-auto p-5 flex flex-col gap-3">
+        <div class="border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Export dataset</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Choose a format once generation completes.</p>
+          <div class="flex flex-col gap-2">
+            <button type="button" class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant hover:bg-surface-subtle text-left font-body text-label-md text-on-surface">Parquet (.parquet)</button>
+            <button type="button" class="w-full px-3.5 py-2 rounded bg-surface border border-outline-variant hover:bg-surface-subtle text-left font-body text-label-md text-on-surface">CSV (.csv)</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-right-panel');
+      const rightPanel = document.getElementById('right-workspace-panel');
+      if (toggleBtn && rightPanel) {
+        toggleBtn.addEventListener('click', function () {
+          const isHidden = rightPanel.hasAttribute('hidden');
+          if (isHidden) {
+            rightPanel.removeAttribute('hidden');
+            toggleBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            rightPanel.setAttribute('hidden', '');
+            toggleBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const tabs = document.querySelectorAll('.workspace-tab');
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+      function activateTab(targetId) {
+        tabs.forEach(function (tab) {
+          const selected = tab.id === targetId;
+          tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+          tab.setAttribute('tabindex', selected ? '0' : '-1');
+          tab.classList.toggle('border-terracotta', selected);
+          tab.classList.toggle('text-on-surface', selected);
+          tab.classList.toggle('border-transparent', !selected);
+          tab.classList.toggle('text-on-surface-variant', !selected);
+        });
+        panels.forEach(function (panel) {
+          const show = panel.getAttribute('aria-labelledby') === targetId;
+          if (show) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      }
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activateTab(tab.id);
+        });
+      });
+
+      document.querySelectorAll('[data-tab-jump]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          activateTab(link.getAttribute('data-tab-jump'));
+        });
+      });
+
+      const modalityBtns = document.querySelectorAll('.modality-btn');
+      modalityBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          modalityBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-checked', active ? 'true' : 'false');
+            b.classList.toggle('bg-surface', active);
+            b.classList.toggle('text-on-surface', active);
+            b.classList.toggle('border-outline-variant', active);
+            b.classList.toggle('text-on-surface-variant', !active);
+            b.classList.toggle('border-transparent', !active);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthetic Studio — History Timeline</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5f3dacfae992a639===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#C96442',
+        'terracotta-hover': '#B55535',
+        'terracotta-soft': '#F7EBE6',
+        'on-terracotta': '#191919',
+        'primary': '#9A4021',
+        'on-primary': '#FFFFFF',
+        'background': '#FAF9F5',
+        'on-background': '#1E1D1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1D1A',
+        'surface-sidebar': '#F3F1EC',
+        'surface-subtle': '#F5F3EE',
+        'surface-hover': '#ECE9E2',
+        'on-surface-variant': '#66635B',
+        'on-surface-muted': '#8A867D',
+        'outline': '#D5D1C8',
+        'outline-variant': '#E6E3DC',
+        'chart-teal': '#2E7D7B',
+        'chart-teal-soft': '#E4F1F0',
+        'chart-slate': '#5B6B79',
+        'chart-slate-soft': '#EAEFF3',
+        'success': '#2F6F4E',
+        'success-soft': '#E7F2EC',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'display-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'mono-xs': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-terracotta-soft selection:text-on-surface">
+  <div class="min-h-screen flex bg-background">
+
+    <!-- 1. LEFT SIDEBAR (260px, verbatim shell parity) -->
+    <aside aria-label="Primary navigation" class="shrink-0 bg-surface-sidebar border-r border-outline-variant min-h-screen flex flex-col justify-between p-4" style="width: 260px;">
+      <div class="flex flex-col gap-5">
+        <!-- Logo & App Name -->
+        <div class="flex items-center justify-between px-1.5 pt-0.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded bg-surface border border-outline-variant flex items-center justify-center text-terracotta" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 16c2.5-6 5.5-6 8 0s5.5 6 8 0"></path>
+                <path d="M4 8c2.5 6 5.5 6 8 0s5.5-6 8 0"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">Synthetic Studio</span>
+          </div>
+        </div>
+
+        <!-- Primary Action: New generation -->
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+          <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span data-design-text-token="label-md" class="font-body text-label-md">New generation</span>
+        </button>
+
+        <!-- Primary Navigation (History active) -->
+        <nav aria-label="Workspace sections" class="flex flex-col gap-1">
+          <a href="#projects" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Projects</span>
+          </a>
+          <a href="#history" aria-current="page" class="flex items-center gap-2.5 px-2.5 py-2 rounded bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+            <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">History</span>
+          </a>
+          <a href="#datasets" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+              <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+              <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Datasets</span>
+          </a>
+          <a href="#templates" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
+              <rect x="13" y="4" width="7" height="7" rx="1.5"></rect>
+              <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
+              <rect x="13" y="13" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Templates</span>
+          </a>
+        </nav>
+
+        <!-- Recent Runs -->
+        <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="px-2.5 font-body text-label-sm text-on-surface-variant">Recent runs</span>
+          <ul class="flex flex-col gap-1" aria-label="Recent generation runs">
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0" aria-hidden="true"></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md truncate">Patient records v3</span>
+                </span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">Now</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md truncate">IoT sensor stream</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">2h</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md truncate">Product photos</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">1d</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom: API & usage + Account -->
+      <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+        <a href="#api-usage" class="flex items-center justify-between px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17l6-6-6-6M12 19h8"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">API and usage</span>
+          </span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">68%</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded hover:bg-surface-hover transition-colors duration-state-change cursor-pointer">
+          <div class="w-7 h-7 rounded-full bg-surface border border-outline-variant flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface">ML</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface truncate">Maya Lin</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant truncate">ML Research</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. MAIN CONTENT: HISTORY TIMELINE -->
+    <main class="flex-1 min-w-0 min-h-screen flex flex-col bg-background">
+      <!-- Top Context Header -->
+      <header class="h-14 px-8 border-b border-outline-variant flex items-center justify-between shrink-0 bg-background">
+        <div class="flex items-center gap-3 min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">History</h1>
+          <span id="event-count-badge" data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums whitespace-nowrap shrink-0">6 events</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant px-3 py-1.5 rounded bg-surface border border-outline-variant whitespace-nowrap">Last 7 days</span>
+        </div>
+      </header>
+
+      <!-- Timeline Content -->
+      <div class="flex-1 overflow-y-auto px-8 py-6">
+        <div class="mx-auto w-full max-w-4xl flex flex-col gap-6">
+
+          <!-- Editorial Intro & Filter Controls -->
+          <div class="flex flex-col gap-4">
+            <p data-design-text-token="display-body" class="font-display text-display-body text-on-background max-w-prose text-pretty">
+              Chronological audit trail of schema proposals, generation runs, privacy evaluations, and exports across your workspace.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <!-- Search Input -->
+              <div class="relative w-72">
+                <svg class="w-4 h-4 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.5-3.5"></path>
+                </svg>
+                <input id="history-search" type="search" placeholder="Filter by run, event, or actor..." aria-label="Filter history events" class="w-full pl-9 pr-3 py-2 rounded bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta transition-colors">
+              </div>
+
+              <!-- Event Type Filter Chips -->
+              <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by event type">
+                <button type="button" data-filter="all" aria-pressed="true" class="history-filter-chip px-3 py-1.5 rounded-full text-label-sm font-body bg-surface text-on-surface border border-terracotta transition-colors whitespace-nowrap shrink-0">All events</button>
+                <button type="button" data-filter="generation" aria-pressed="false" class="history-filter-chip px-3 py-1.5 rounded-full text-label-sm font-body bg-surface-subtle text-on-surface-variant border border-outline-variant hover:bg-surface-hover hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Generation</button>
+                <button type="button" data-filter="schema" aria-pressed="false" class="history-filter-chip px-3 py-1.5 rounded-full text-label-sm font-body bg-surface-subtle text-on-surface-variant border border-outline-variant hover:bg-surface-hover hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Schema edits</button>
+                <button type="button" data-filter="privacy" aria-pressed="false" class="history-filter-chip px-3 py-1.5 rounded-full text-label-sm font-body bg-surface-subtle text-on-surface-variant border border-outline-variant hover:bg-surface-hover hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Privacy checks</button>
+                <button type="button" data-filter="export" aria-pressed="false" class="history-filter-chip px-3 py-1.5 rounded-full text-label-sm font-body bg-surface-subtle text-on-surface-variant border border-outline-variant hover:bg-surface-hover hover:text-on-surface transition-colors whitespace-nowrap shrink-0">Exports</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Day Group: Today -->
+          <section class="timeline-group flex flex-col gap-3" aria-labelledby="group-today">
+            <div class="flex items-center gap-3">
+              <h2 id="group-today" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant uppercase tracking-wider">Today — Dec 19</h2>
+              <div class="h-px flex-1 bg-outline-variant"></div>
+            </div>
+
+            <div class="relative pl-6 border-l border-outline-variant flex flex-col gap-3 ml-2">
+              <!-- Event 1: Active generation -->
+              <article data-type="generation" data-search="patient records v3 run 12 generating 50000 tabular copula maya lin" class="timeline-item relative bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta ring-4 ring-background absolute -left-[29px] top-5" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums shrink-0">14:22</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">Generation run started · Patient records v3</h3>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums whitespace-nowrap shrink-0">Run 12 · v3</span>
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface px-2.5 py-0.5 rounded-full bg-terracotta-soft border border-terracotta/30 tabular-nums whitespace-nowrap shrink-0">62% active</span>
+                  </div>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Generating 50,000 tabular patient rows with Gaussian copula age-diagnosis correlations on worker pool <span class="font-mono text-mono-xs text-on-surface">gpu-tab-04</span>.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex items-center gap-2">
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Tabular</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums">50,000 rows</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">by Maya Lin</span>
+                  </div>
+                  <a href="#generation-progress" data-design-text-token="label-sm" class="font-body text-label-sm text-primary hover:underline whitespace-nowrap shrink-0">View progress →</a>
+                </div>
+              </article>
+
+              <!-- Event 2: Schema proposal approved -->
+              <article data-type="schema" data-search="schema proposal approved patient records v3 run 12 icd10_primary dirichlet maya lin" class="timeline-item relative bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-chart-slate ring-4 ring-background absolute -left-[29px] top-5" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums shrink-0">14:18</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">Schema proposal approved</h3>
+                  </div>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums whitespace-nowrap shrink-0">Run 12 · v3</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Approved 8-column clinical schema after adjusting <span class="font-mono text-mono-xs text-on-surface">icd10_primary</span> Dirichlet concentration and enforcing <span class="font-mono text-mono-xs text-on-surface">age &gt;= 18</span>.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex items-center gap-2">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums">+1 constraint</span>
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums">ε = 1.2</span>
+                  </div>
+                  <a href="#main-workspace" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant hover:text-on-surface hover:underline whitespace-nowrap shrink-0">Inspect spec →</a>
+                </div>
+              </article>
+
+              <!-- Event 3: Privacy evaluation passed -->
+              <article data-type="privacy" data-search="privacy fidelity evaluation passed iot sensor stream run 11 v2 95% 98%" class="timeline-item relative bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-success ring-4 ring-background absolute -left-[29px] top-5" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums shrink-0">11:45</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">Privacy &amp; fidelity evaluation passed · IoT sensor stream</h3>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums whitespace-nowrap shrink-0">Run 11 · v2</span>
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm text-success px-2.5 py-0.5 rounded-full bg-surface-subtle border border-outline-variant whitespace-nowrap shrink-0">Passed</span>
+                  </div>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Statistical fidelity 95% · Privacy score 98% · 0 exact sequence matches against seed telemetry.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex items-center gap-2">
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Time-series</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums">120,000 steps</span>
+                  </div>
+                  <a href="#quality-report" data-design-text-token="label-sm" class="font-body text-label-sm text-primary hover:underline whitespace-nowrap shrink-0">View report →</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Day Group: Yesterday -->
+          <section class="timeline-group flex flex-col gap-3" aria-labelledby="group-yesterday">
+            <div class="flex items-center gap-3">
+              <h2 id="group-yesterday" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant uppercase tracking-wider">Yesterday — Dec 18</h2>
+              <div class="h-px flex-1 bg-outline-variant"></div>
+            </div>
+
+            <div class="relative pl-6 border-l border-outline-variant flex flex-col gap-3 ml-2">
+              <!-- Event 4: Exported to Parquet -->
+              <article data-type="export" data-search="dataset exported parquet product photos run 10 v1 python sdk 418 mb" class="timeline-item relative bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-chart-teal ring-4 ring-background absolute -left-[29px] top-5" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums shrink-0">17:10</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">Dataset exported to Parquet · Product photos</h3>
+                  </div>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums whitespace-nowrap shrink-0">Run 10 · v1</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Exported 1,200 studio product renders and <span class="font-mono text-mono-xs text-on-surface">manifest.parquet</span> (418 MB) via Python SDK token <span class="font-mono text-mono-xs text-on-surface">prod-pipeline-ml</span>.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex items-center gap-2">
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Image</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums">418 MB</span>
+                  </div>
+                  <a href="#export-api" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant hover:text-on-surface hover:underline whitespace-nowrap shrink-0">Export config →</a>
+                </div>
+              </article>
+
+              <!-- Event 5: Image synthesis completed -->
+              <article data-type="generation" data-search="image synthesis completed product photos run 10 v1 1200 studio" class="timeline-item relative bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-success ring-4 ring-background absolute -left-[29px] top-5" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums shrink-0">15:04</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">Image synthesis completed · Product photos</h3>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums whitespace-nowrap shrink-0">Run 10 · v1</span>
+                    <span data-design-text-token="label-sm" class="font-body text-label-sm text-success px-2.5 py-0.5 rounded-full bg-surface-subtle border border-outline-variant whitespace-nowrap shrink-0">Completed</span>
+                  </div>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Generated 1,200 studio-lit product renders across 4 SKU categories in 6m 14s with CLIP diversity score 0.91.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex items-center gap-2">
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Image</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums">1,200 images</span>
+                  </div>
+                  <a href="#image-workspace" data-design-text-token="label-sm" class="font-body text-label-sm text-primary hover:underline whitespace-nowrap shrink-0">Open contact sheet →</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Day Group: Earlier this week -->
+          <section class="timeline-group flex flex-col gap-3" aria-labelledby="group-earlier">
+            <div class="flex items-center gap-3">
+              <h2 id="group-earlier" data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant uppercase tracking-wider">Earlier this week — Dec 16</h2>
+              <div class="h-px flex-1 bg-outline-variant"></div>
+            </div>
+
+            <div class="relative pl-6 border-l border-outline-variant flex flex-col gap-3 ml-2">
+              <!-- Event 6: Template forked -->
+              <article data-type="schema" data-search="template forked clinical ehr starter run 09 v1 hipaa safe harbor" class="timeline-item relative bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-chart-slate ring-4 ring-background absolute -left-[29px] top-5" aria-hidden="true"></span>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant tabular-nums shrink-0">09:30</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface truncate">Template forked · Clinical EHR Starter</h3>
+                  </div>
+                  <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums whitespace-nowrap shrink-0">Run 09 · v1</span>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Initialized workspace from Clinical EHR Starter template with HIPAA Safe Harbor de-identification preset.
+                </p>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div class="flex items-center gap-2">
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant">Template</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">by Maya Lin</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('history-search');
+      const chips = document.querySelectorAll('.history-filter-chip');
+      const items = document.querySelectorAll('.timeline-item');
+      const groups = document.querySelectorAll('.timeline-group');
+      const countBadge = document.getElementById('event-count-badge');
+      let activeType = 'all';
+
+      function applyFilters() {
+        const query = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const matchesType = activeType === 'all' || item.dataset.type === activeType;
+          const matchesQuery = !query || (item.dataset.search || '').includes(query);
+          const show = matchesType && matchesQuery;
+          item.hidden = !show;
+          if (show) visibleCount += 1;
+        });
+
+        groups.forEach((group) => {
+          const hasVisible = Array.from(group.querySelectorAll('.timeline-item')).some((el) => !el.hidden);
+          group.hidden = !hasVisible;
+        });
+
+        countBadge.textContent = visibleCount + (visibleCount === 1 ? ' event' : ' events');
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeType = chip.dataset.filter;
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', String(isSelected));
+            if (isSelected) {
+              c.className = 'history-filter-chip px-3 py-1.5 rounded-full text-label-sm font-body bg-surface text-on-surface border border-terracotta transition-colors whitespace-nowrap shrink-0';
+            } else {
+              c.className = 'history-filter-chip px-3 py-1.5 rounded-full text-label-sm font-body bg-surface-subtle text-on-surface-variant border border-outline-variant hover:bg-surface-hover hover:text-on-surface transition-colors whitespace-nowrap shrink-0';
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
+
+
+</body></html>

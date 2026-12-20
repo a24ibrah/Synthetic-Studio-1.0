@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synthetic Studio — API &amp; Usage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5f3dacfae992a639===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#C96442',
+        'terracotta-hover': '#B55535',
+        'terracotta-soft': '#F7EBE6',
+        'on-terracotta': '#191919',
+        'primary': '#9A4021',
+        'on-primary': '#FFFFFF',
+        'background': '#FAF9F5',
+        'on-background': '#1E1D1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1E1D1A',
+        'surface-sidebar': '#F3F1EC',
+        'surface-subtle': '#F5F3EE',
+        'surface-hover': '#ECE9E2',
+        'on-surface-variant': '#66635B',
+        'on-surface-muted': '#8A867D',
+        'outline': '#D5D1C8',
+        'outline-variant': '#E6E3DC',
+        'chart-teal': '#2E7D7B',
+        'chart-teal-soft': '#E4F1F0',
+        'chart-slate': '#5B6B79',
+        'chart-slate-soft': '#EAEFF3',
+        'success': '#2F6F4E',
+        'success-soft': '#E7F2EC',
+        'error': '#B42318',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'display-body': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-lg': ['15px', { lineHeight: '22px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', fontWeight: '400' }],
+        'mono-xs': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-toggle': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-terracotta-soft selection:text-on-surface">
+  <div class="min-h-screen flex bg-background">
+
+    <!-- 1. LEFT SIDEBAR (260px, verbatim shell parity) -->
+    <aside aria-label="Primary navigation" class="shrink-0 bg-surface-sidebar border-r border-outline-variant min-h-screen flex flex-col justify-between p-4" style="width: 260px;">
+      <div class="flex flex-col gap-5">
+        <!-- Logo & App Name -->
+        <div class="flex items-center justify-between px-1.5 pt-0.5">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded bg-surface border border-outline-variant flex items-center justify-center text-terracotta" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 16c2.5-6 5.5-6 8 0s5.5 6 8 0"></path>
+                <path d="M4 8c2.5 6 5.5 6 8 0s5.5-6 8 0"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tracking-tight">Synthetic Studio</span>
+          </div>
+        </div>
+
+        <!-- Primary Action: New generation -->
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-hover transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta">
+          <svg class="w-4 h-4 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          <span data-design-text-token="label-md" class="font-body text-label-md">New generation</span>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Workspace sections" class="flex flex-col gap-1">
+          <a href="#projects" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Projects</span>
+          </a>
+          <a href="#history" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 7v5l3 2"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">History</span>
+          </a>
+          <a href="#datasets" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
+              <path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"></path>
+              <path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Datasets</span>
+          </a>
+          <a href="#templates" class="flex items-center gap-2.5 px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4" y="4" width="7" height="7" rx="1.5"></rect>
+              <rect x="13" y="4" width="7" height="7" rx="1.5"></rect>
+              <rect x="4" y="13" width="7" height="7" rx="1.5"></rect>
+              <rect x="13" y="13" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">Templates</span>
+          </a>
+        </nav>
+
+        <!-- Recent Runs -->
+        <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+          <span data-design-text-token="label-sm" class="px-2.5 font-body text-label-sm text-on-surface-variant">Recent runs</span>
+          <ul class="flex flex-col gap-1" aria-label="Recent generation runs">
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0" aria-hidden="true"></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md truncate">Patient records v3</span>
+                </span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">Now</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md truncate">IoT sensor stream</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">2h</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="w-full text-left px-2.5 py-2 rounded text-on-surface-variant hover:bg-surface-hover hover:text-on-surface flex items-center justify-between gap-2 transition-colors duration-state-change">
+                <span data-design-text-token="body-md" class="font-body text-body-md truncate">Product photos</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums shrink-0">1d</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom: API & usage (Active) + Account -->
+      <div class="pt-3 border-t border-outline-variant flex flex-col gap-2">
+        <a href="#api-usage" aria-current="page" class="flex items-center justify-between px-2.5 py-2 rounded bg-surface text-on-surface border border-outline-variant transition-colors duration-state-change">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 17l6-6-6-6M12 19h8"></path>
+            </svg>
+            <span data-design-text-token="label-md" class="font-body text-label-md">API and usage</span>
+          </span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">68%</span>
+        </a>
+
+        <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded hover:bg-surface-hover transition-colors duration-state-change cursor-pointer">
+          <div class="w-7 h-7 rounded-full bg-surface border border-outline-variant flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface">ML</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface truncate">Maya Lin</span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant truncate">ML Research</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2. MAIN CONTENT: API & USAGE -->
+    <main class="flex-1 min-w-0 min-h-screen flex flex-col bg-background">
+      <!-- Top Context Header -->
+      <header class="h-14 px-8 border-b border-outline-variant flex items-center justify-between shrink-0 bg-background">
+        <div class="flex items-center gap-3 min-w-0">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">API and usage</h1>
+          <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant whitespace-nowrap shrink-0">Research Pro</span>
+        </div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant px-3 py-1.5 rounded bg-surface border border-outline-variant tabular-nums whitespace-nowrap">Cycle: Dec 1 – Dec 31</span>
+        </div>
+      </header>
+
+      <!-- Usage & Billing Content -->
+      <div class="flex-1 overflow-y-auto px-8 py-6">
+        <div class="mx-auto w-full max-w-5xl flex flex-col gap-6">
+
+          <!-- Editorial Intro -->
+          <p data-design-text-token="display-body" class="font-display text-display-body text-on-background max-w-prose text-pretty">
+            Monitor monthly synthesis quota, compute utilization, and manage API keys for automated dataset pipelines.
+          </p>
+
+          <!-- 3-Column Quota Summary Cards -->
+          <section aria-label="Monthly quota summary" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Card 1: Monthly Row Quota -->
+            <div class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Monthly row quota</span>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface px-2 py-0.5 rounded bg-terracotta-soft tabular-nums whitespace-nowrap shrink-0">68% used</span>
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">3.4M</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">/ 5.0M rows</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Monthly row quota used">
+                <div class="h-full bg-terracotta rounded-full" style="width: 68%;"></div>
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Resets in 12 days · Tabular &amp; time-series</span>
+            </div>
+
+            <!-- Card 2: Image Synthesis Credits -->
+            <div class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Image synthesis credits</span>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface-variant px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant tabular-nums whitespace-nowrap shrink-0">48% used</span>
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">1,200</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">/ 2,500 renders</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="48" aria-valuemin="0" aria-valuemax="100" aria-label="Image synthesis credits used">
+                <div class="h-full bg-chart-teal rounded-full" style="width: 48%;"></div>
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">1,300 renders remaining this cycle</span>
+            </div>
+
+            <!-- Card 3: Current Cycle Spend -->
+            <div class="bg-surface border border-outline-variant rounded-md p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Current cycle spend</span>
+                <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-success px-2 py-0.5 rounded bg-surface-subtle border border-outline-variant whitespace-nowrap shrink-0">Auto-pay on</span>
+              </div>
+              <div class="flex items-baseline gap-1.5">
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$184.00</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">USD</span>
+              </div>
+              <div class="text-caption font-caption text-on-surface-variant pt-1">
+                $120.00 base plan + $64.00 GPU burst compute
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">Projected month-end: $245.00</span>
+            </div>
+          </section>
+
+          <!-- Daily Synthesis Volume Chart -->
+          <section aria-labelledby="usage-chart-title" class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-col gap-0.5">
+                <h2 id="usage-chart-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Daily synthesis volume</h2>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Rows and image renders generated over the last 14 days</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5 text-label-sm font-body text-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-chart-teal inline-block" aria-hidden="true"></span>
+                  Tabular &amp; Time-series
+                </span>
+                <span class="flex items-center gap-1.5 text-label-sm font-body text-on-surface-variant">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-chart-slate inline-block" aria-hidden="true"></span>
+                  Image renders
+                </span>
+              </div>
+            </div>
+
+            <!-- Clean Inline SVG Bar Chart -->
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 820 180" class="w-full h-44" role="img" aria-label="Bar chart of daily synthesis volume from December 6 to December 19">
+                <!-- Horizontal Gridlines -->
+                <line x1="40" y1="20" x2="800" y2="20" stroke="#E6E3DC" stroke-width="1"></line>
+                <line x1="40" y1="60" x2="800" y2="60" stroke="#E6E3DC" stroke-width="1"></line>
+                <line x1="40" y1="100" x2="800" y2="100" stroke="#E6E3DC" stroke-width="1"></line>
+                <line x1="40" y1="140" x2="800" y2="140" stroke="#D5D1C8" stroke-width="1"></line>
+
+                <!-- Y-axis labels -->
+                <text x="32" y="24" text-anchor="end" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">400k</text>
+                <text x="32" y="64" text-anchor="end" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">250k</text>
+                <text x="32" y="104" text-anchor="end" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">100k</text>
+                <text x="32" y="144" text-anchor="end" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">0</text>
+
+                <!-- 14 Daily Bars (Dec 6 - Dec 19) -->
+                <g transform="translate(56,0)">
+                  <rect x="0" y="96" width="16" height="44" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="18" y="124" width="10" height="16" rx="2" fill="#5B6B79"></rect>
+                  <text x="14" y="160" text-anchor="middle" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">Dec 6</text>
+
+                  <rect x="54" y="84" width="16" height="56" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="72" y="118" width="10" height="22" rx="2" fill="#5B6B79"></rect>
+
+                  <rect x="108" y="106" width="16" height="34" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="126" y="128" width="10" height="12" rx="2" fill="#5B6B79"></rect>
+                  <text x="122" y="160" text-anchor="middle" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">Dec 8</text>
+
+                  <rect x="162" y="64" width="16" height="76" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="180" y="114" width="10" height="26" rx="2" fill="#5B6B79"></rect>
+
+                  <rect x="216" y="72" width="16" height="68" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="234" y="120" width="10" height="20" rx="2" fill="#5B6B79"></rect>
+                  <text x="230" y="160" text-anchor="middle" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">Dec 10</text>
+
+                  <rect x="270" y="92" width="16" height="48" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="288" y="110" width="10" height="30" rx="2" fill="#5B6B79"></rect>
+
+                  <rect x="324" y="110" width="16" height="30" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="342" y="126" width="10" height="14" rx="2" fill="#5B6B79"></rect>
+                  <text x="338" y="160" text-anchor="middle" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">Dec 12</text>
+
+                  <rect x="378" y="54" width="16" height="86" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="396" y="102" width="10" height="38" rx="2" fill="#5B6B79"></rect>
+
+                  <rect x="432" y="68" width="16" height="72" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="450" y="116" width="10" height="24" rx="2" fill="#5B6B79"></rect>
+                  <text x="446" y="160" text-anchor="middle" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">Dec 14</text>
+
+                  <rect x="486" y="88" width="16" height="52" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="504" y="122" width="10" height="18" rx="2" fill="#5B6B79"></rect>
+
+                  <rect x="540" y="42" width="16" height="98" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="558" y="96" width="10" height="44" rx="2" fill="#5B6B79"></rect>
+                  <text x="554" y="160" text-anchor="middle" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">Dec 16</text>
+
+                  <rect x="594" y="58" width="16" height="82" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="612" y="90" width="10" height="50" rx="2" fill="#5B6B79"></rect>
+
+                  <rect x="648" y="34" width="16" height="106" rx="2" fill="#2E7D7B"></rect>
+                  <rect x="666" y="82" width="10" height="58" rx="2" fill="#5B6B79"></rect>
+                  <text x="662" y="160" text-anchor="middle" fill="#66635B" font-family="JetBrains Mono, monospace" font-size="11">Dec 18</text>
+
+                  <rect x="702" y="48" width="16" height="92" rx="2" fill="#C96442"></rect>
+                  <rect x="720" y="108" width="10" height="32" rx="2" fill="#5B6B79"></rect>
+                </g>
+              </svg>
+            </div>
+          </section>
+
+          <!-- Bottom 2-Column Grid: API Keys & Billing Details -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- API Keys Card -->
+            <section aria-labelledby="api-keys-title" class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <h2 id="api-keys-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">API keys</h2>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Authenticate SDK and CI synthesis jobs</span>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded bg-surface-subtle hover:bg-surface-hover text-on-surface border border-outline-variant text-label-sm font-body transition-colors whitespace-nowrap shrink-0">
+                  + Create key
+                </button>
+              </div>
+
+              <div class="divide-y divide-outline-variant border-t border-outline-variant">
+                <div class="py-3.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface truncate">prod-pipeline-ml</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption text-success px-2 py-0.5 rounded-full bg-surface-subtle border border-outline-variant whitespace-nowrap shrink-0">Active</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-mono-xs font-mono text-on-surface-variant">
+                      <span>sk_synth_••••94a2</span>
+                      <span>·</span>
+                      <span>Last used 12m ago</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" class="copy-key-btn px-2.5 py-1 rounded bg-surface hover:bg-surface-hover border border-outline-variant text-label-sm font-body text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0" data-key="sk_synth_live_94a2">Copy</button>
+                  </div>
+                </div>
+
+                <div class="py-3.5 flex items-center justify-between gap-3">
+                  <div class="flex flex-col gap-1 min-w-0">
+                    <div class="flex items-center gap-2">
+                      <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface truncate">ci-eval-runner</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption text-success px-2 py-0.5 rounded-full bg-surface-subtle border border-outline-variant whitespace-nowrap shrink-0">Active</span>
+                    </div>
+                    <div class="flex items-center gap-2 text-mono-xs font-mono text-on-surface-variant">
+                      <span>sk_synth_••••31f8</span>
+                      <span>·</span>
+                      <span>Last used 2d ago</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" class="copy-key-btn px-2.5 py-1 rounded bg-surface hover:bg-surface-hover border border-outline-variant text-label-sm font-body text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap shrink-0" data-key="sk_synth_ci_31f8">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Plan & Billing Details Card -->
+            <section aria-labelledby="billing-title" class="bg-surface border border-outline-variant rounded-md p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <h2 id="billing-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Plan &amp; billing</h2>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Research Pro · $120 / month</span>
+                </div>
+                <button type="button" class="px-3 py-1.5 rounded bg-primary hover:bg-terracotta-hover text-on-primary text-label-sm font-body transition-colors whitespace-nowrap shrink-0">
+                  Manage plan
+                </button>
+              </div>
+
+              <div class="p-3.5 rounded bg-surface-subtle border border-outline-variant flex items-center justify-between gap-3">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-md" class="font-body text-label-md text-on-surface">Visa ending in 4242</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">Expires 08/28 · billing@mlresearch.io</span>
+                </div>
+                <button type="button" class="text-label-sm font-body text-on-surface-variant hover:text-on-surface hover:underline whitespace-nowrap shrink-0">Update</button>
+              </div>
+
+              <div class="flex flex-col gap-2 pt-1">
+                <span data-design-text-token="label-sm" class="font-body text-label-sm text-on-surface-variant">Recent invoices</span>
+                <div class="divide-y divide-outline-variant border-t border-outline-variant">
+                  <div class="py-2.5 flex items-center justify-between gap-3">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Nov 2026</span>
+                    <div class="flex items-center gap-3 shrink-0">
+                      <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface tabular-nums">$142.00</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption text-success px-2 py-0.5 rounded-full bg-surface-subtle border border-outline-variant">Paid</span>
+                    </div>
+                  </div>
+                  <div class="py-2.5 flex items-center justify-between gap-3">
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Oct 2026</span>
+                    <div class="flex items-center gap-3 shrink-0">
+                      <span data-design-text-token="mono-xs" class="font-mono text-mono-xs text-on-surface tabular-nums">$120.00</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption text-success px-2 py-0.5 rounded-full bg-surface-subtle border border-outline-variant">Paid</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.copy-key-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const original = btn.textContent;
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = original;
+          }, 1400);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

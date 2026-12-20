@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  /* Color palette from Stitch design tokens */
+  --color-terracotta: #C96442;
+  --color-terracotta-hover: #B55535;
+  --color-terracotta-soft: #F7EBE6;
+  --color-on-terracotta: #191919;
+  --color-primary: #9A4021;
+  --color-on-primary: #FFFFFF;
+  --color-background: #FAF9F5;
+  --color-on-background: #1E1D1A;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #1E1D1A;
+  --color-surface-sidebar: #F3F1EC;
+  --color-surface-subtle: #F5F3EE;
+  --color-surface-hover: #ECE9E2;
+  --color-on-surface-variant: #66635B;
+  --color-on-surface-muted: #8A867D;
+  --color-outline: #D5D1C8;
+  --color-outline-variant: #E6E3DC;
+  --color-chart-teal: #2E7D7B;
+  --color-chart-teal-soft: #E4F1F0;
+  --color-chart-slate: #5B6B79;
+  --color-chart-slate-soft: #EAEFF3;
+  --color-success: #2F6F4E;
+  --color-success-soft: #E7F2EC;
+  --color-error: #B42318;
+  --color-on-error: #FFFFFF;
+
+  /* Typography */
+  --font-headline: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-label: "Inter", system-ui, -apple-system, sans-serif;
+  --font-caption: "Inter", system-ui, -apple-system, sans-serif;
+  --font-landing: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale */
+  --text-headline-md: 18px;
+  --text-headline-md--line-height: 26px;
+  --text-headline-md--letter-spacing: -0.2px;
+  --text-headline-md--font-weight: 600;
+
+  --text-headline-sm: 15px;
+  --text-headline-sm--line-height: 22px;
+  --text-headline-sm--letter-spacing: -0.1px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-display-body: 15px;
+  --text-display-body--line-height: 24px;
+  --text-display-body--letter-spacing: 0px;
+  --text-display-body--font-weight: 400;
+
+  --text-body-lg: 15px;
+  --text-body-lg--line-height: 22px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--font-weight: 500;
+
+  --text-label-md: 13px;
+  --text-label-md--line-height: 18px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--font-weight: 500;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 400;
+
+  --text-mono-sm: 12px;
+  --text-mono-sm--line-height: 18px;
+  --text-mono-sm--font-weight: 400;
+
+  --text-mono-xs: 12px;
+  --text-mono-xs--line-height: 16px;
+  --text-mono-xs--font-weight: 500;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-state-change: ease-out;
+  --ease-panel-toggle: cubic-bezier(0.2, 0, 0, 1);
+  --transition-duration-state-change: 120ms;
+  --transition-duration-panel-toggle: 200ms;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #FAF9F5;
+    color: #1E1D1A;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle warm scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #D5D1C8;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B8B2A6;
+  }
+}
+
+/* Custom utility aliases matching Tailwind v3 Stitch DEFAULT border-radius */
+.rounded {
+  border-radius: 8px;
+}
+
+.duration-state-change {
+  transition-duration: 120ms;
+}
+.ease-state-change {
+  transition-timing-function: ease-out;
+}
+.duration-panel-toggle {
+  transition-duration: 200ms;
+}
+.ease-panel-toggle {
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
