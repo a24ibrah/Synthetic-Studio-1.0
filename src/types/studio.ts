@@ -10,7 +10,8 @@ export type AppView =
   | 'progress'
   | 'quality'
   | 'export'
-  | 'api-usage';
+  | 'api-usage'
+  | 'manual';
 
 export type InspectorTab = 'spec' | 'preview' | 'quality' | 'export';
 

@@ -30,6 +30,7 @@ interface WorkspaceViewProps {
   onUpdateSpecItem: (key: string, value: string) => void;
   onToast: (message: string) => void;
   onSwitchModalityRun: (modality: Modality) => void;
+  onStartTour: () => void;
 }
 
 export function WorkspaceView({
@@ -48,6 +49,7 @@ export function WorkspaceView({
   onUpdateSpecItem,
   onToast,
   onSwitchModalityRun,
+  onStartTour,
 }: WorkspaceViewProps) {
   const [prompt, setPrompt] = useState('');
   const [composerModality, setComposerModality] = useState<Modality>(run.modality);
@@ -138,7 +140,36 @@ export function WorkspaceView({
             )}
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0" data-tour="workspace-header-actions">
+            <button
+              type="button"
+              onClick={onStartTour}
+              title="Launch interactive annotated UI tour"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-surface border border-outline-variant text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+            >
+              <svg
+                className="w-3.5 h-3.5 text-terracotta shrink-0"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
+              <span>Guide me</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('manual')}
+              title="Open annotated User Manual"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-surface border border-outline-variant text-label-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-subtle transition-colors duration-state-change whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+            >
+              <span>User manual</span>
+            </button>
             {!isNewDraft && (
               <button
                 type="button"
@@ -244,7 +275,10 @@ export function WorkspaceView({
                     {idx === 1 && (
                       <>
                         {/* Schema proposal / Temporal spec / Generation spec card */}
-                        <article className="w-full bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3.5">
+                        <article
+                          data-tour="workspace-schema"
+                          className="w-full bg-surface border border-outline-variant rounded-md p-4 flex flex-col gap-3.5"
+                        >
                           <header className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
                               {run.modality === 'tabular' && (
@@ -531,7 +565,10 @@ export function WorkspaceView({
         </div>
 
         {/* Pinned Composer at Bottom */}
-        <div className="px-4 sm:px-6 pb-5 pt-2 shrink-0 bg-background">
+        <div
+          data-tour="workspace-composer"
+          className="px-4 sm:px-6 pb-5 pt-2 shrink-0 bg-background"
+        >
           <div className="mx-auto w-full flex flex-col gap-2.5" style={{ maxWidth: '720px' }}>
             {/* Segmented Modality Selector */}
             <div className="flex items-center justify-between gap-2">
@@ -664,6 +701,7 @@ export function WorkspaceView({
       {!isNewDraft && inspectorOpen && (
         <aside
           aria-label="Workspace inspector"
+          data-tour="workspace-inspector"
           className="hidden xl:flex shrink-0 bg-surface border-l border-outline-variant h-screen sticky top-0 flex-col"
           style={{ width: '420px' }}
         >

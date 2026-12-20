@@ -111,6 +111,7 @@ export function Sidebar({
         {/* Primary Action: New generation */}
         <button
           type="button"
+          data-tour="sidebar-new"
           onClick={() => {
             onNewGeneration();
             onCloseMobile();
@@ -133,7 +134,7 @@ export function Sidebar({
         </button>
 
         {/* Primary Navigation */}
-        <nav aria-label="Workspace sections" className="flex flex-col gap-1">
+        <nav aria-label="Workspace sections" data-tour="sidebar-nav" className="flex flex-col gap-1">
           <button
             type="button"
             onClick={() => handleNav('projects')}
@@ -222,6 +223,29 @@ export function Sidebar({
               <rect x="13" y="13" width="7" height="7" rx="1.5" />
             </svg>
             <span className="font-body text-label-md">Templates</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleNav('manual')}
+            aria-current={activeView === 'manual' ? 'page' : undefined}
+            className={navItemClass(activeView === 'manual')}
+          >
+            <svg
+              className={`w-4 h-4 shrink-0 ${activeView === 'manual' ? 'text-terracotta' : ''}`}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <path d="M8 7h8M8 11h6" />
+            </svg>
+            <span className="font-body text-label-md">User manual</span>
           </button>
         </nav>
 

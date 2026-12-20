@@ -154,10 +154,10 @@ export function LandingView({
             </button>
             <button
               type="button"
-              onClick={() => scrollToSection('contact')}
+              onClick={() => onLaunchStudio('manual')}
               className="hover:text-on-surface hover:underline underline-offset-4 transition-colors duration-state-change whitespace-nowrap shrink-0"
             >
-              Contact
+              User Manual
             </button>
           </nav>
 
@@ -214,6 +214,16 @@ export function LandingView({
                 {item.label}
               </button>
             ))}
+            <button
+              type="button"
+              onClick={() => {
+                setMobileNavOpen(false);
+                onLaunchStudio('manual');
+              }}
+              className="text-left py-2 text-[15px] font-medium text-primary hover:text-terracotta-hover"
+            >
+              User Manual (Annotated Guide)
+            </button>
           </div>
         )}
       </header>
@@ -1383,6 +1393,13 @@ export function LandingView({
               className="hover:text-on-surface transition-colors whitespace-nowrap"
             >
               Datasets
+            </button>
+            <button
+              type="button"
+              onClick={() => onLaunchStudio('manual')}
+              className="hover:text-on-surface transition-colors whitespace-nowrap"
+            >
+              User Manual
             </button>
             <button
               type="button"

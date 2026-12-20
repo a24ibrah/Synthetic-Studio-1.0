@@ -22,6 +22,8 @@ import { QualityView } from './components/QualityView';
 import { ExportView } from './components/ExportView';
 import { ApiUsageView } from './components/ApiUsageView';
 import { LandingView } from './components/LandingView';
+import { UserManualView } from './components/UserManualView';
+import { GuidedTourOverlay } from './components/GuidedTourOverlay';
 import { Toast } from './components/Toast';
 
 const STORAGE_KEY = 'synthetic_studio_state_v2';
@@ -37,6 +39,7 @@ const VALID_VIEWS: AppView[] = [
   'quality',
   'export',
   'api-usage',
+  'manual',
 ];
 
 function nowTimeString(): string {
@@ -71,6 +74,7 @@ export default function App() {
   const [state, setState] = useState<StudioState>(() => loadInitialState());
   const [liveRunIds, setLiveRunIds] = useState<string[]>([]);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [tourOpen, setTourOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
 
@@ -237,6 +241,28 @@ export default function App() {
     if (match) {
       selectRun(match.id, 'workspace');
     }
+  };
+
+  const handleStartTour = () => {
+    window.location.hash = 'workspace';
+    setState((prev) => ({
+      ...prev,
+      activeView: 'workspace',
+      isNewDraft: false,
+      inspectorOpen: true,
+    }));
+    setTourOpen(true);
+  };
+
+  const handleLaunchInspectorTab = (tab: InspectorTab) => {
+    window.location.hash = 'workspace';
+    setState((prev) => ({
+      ...prev,
+      activeView: 'workspace',
+      isNewDraft: false,
+      inspectorOpen: true,
+      inspectorTab: tab,
+    }));
   };
 
   const handleCreateRunFromPrompt = (
@@ -826,6 +852,7 @@ export default function App() {
           onUpdateSpecItem={handleUpdateSpecItem}
           onToast={showToast}
           onSwitchModalityRun={handleSwitchModalityRun}
+          onStartTour={handleStartTour}
         />
       )}
 
@@ -915,6 +942,22 @@ export default function App() {
           onToast={showToast}
         />
       )}
+
+      {state.activeView === 'manual' && (
+        <UserManualView
+          onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onNavigate={navigate}
+          onStartTour={handleStartTour}
+          onLaunchInspectorTab={handleLaunchInspectorTab}
+          onSwitchModalityRun={handleSwitchModalityRun}
+        />
+      )}
+
+      <GuidedTourOverlay
+        open={tourOpen}
+        onClose={() => setTourOpen(false)}
+        onNavigate={navigate}
+      />
 
       <Toast message={toastMsg} onDismiss={() => setToastMsg(null)} />
     </div>
